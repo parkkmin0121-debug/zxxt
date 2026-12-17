@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* 패션 플랫폼 스타일: 흰 바탕 + 검정 글씨 + 밝은 회색 선 + 포인트 색 하나 */
+@theme {
+  --color-paper: #ffffff;   /* 화면 바탕 */
+  --color-paper-2: #f4f4f4; /* 보조 버튼·이미지 바탕·눌림 */
+  --color-card: #ffffff;
+  --color-ink: #000000;
+  --color-ink-2: #4a4a4a;
+  --color-muted: #8c8c8c;
+  --color-line: #e5e5e5;
+  --color-brand: #000000;   /* 기본 버튼 (검정) */
+  --color-brand-2: #2b2b2b;
+  --color-brand-soft: #f4f4f4;
+  --color-point: #0055ff;   /* ZXXT 포인트 색 — 꼭 필요한 강조에만 */
+  --color-point-soft: #eef3ff;
+  --color-signal: #e8590c;  /* 추정값·AI 생성 등 '주의해서 보라'는 표시에만 사용 */
+  --color-signal-soft: #fff4e6;
+  --color-ok: #0ca678;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-display: var(--font-sans);
+
+  --radius-card: 4px;
+
+  --animate-rise: fade 0.25s ease both;
+  --animate-fade: fade 0.2s ease both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+}
+
+::selection { background: var(--color-brand-soft); color: var(--color-ink); }
+
+/* 작은 제목 (예전 영어 대문자 라벨 → 평범한 작은 글씨) */
+.eyebrow {
+  font-size: 12px;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* 흰 카드 */
+/* 상자: 둥근 카드 대신 얇은 회색 선 */
+@utility card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+}
+
+/* 스켈레톤 로딩 */
+@utility skeleton {
+  background: var(--color-paper-2);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .55; } }
+
+/* 가로 스크롤 줄의 스크롤바 숨김 */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* 슬라이더 */
+input[type="range"].zr {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent;
+}
+input[type="range"].zr::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--color-paper-2); }
+input[type="range"].zr::-moz-range-track { height: 6px; border-radius: 999px; background: var(--color-paper-2); }
+input[type="range"].zr::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; border-radius: 999px; background: #fff;
+  margin-top: -8px; border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.04);
+}
+input[type="range"].zr::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 999px; background: #fff; border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "zxxt-tests",
+  "version": "1.0.0",
+  "description": "ZXXT 테스트 (단위·SQL·모의 서버 통합·E2E·선택적 실제 연동)",
+  "scripts": {
+    "test": "node run-all.mjs",
+    "test:unit": "node run-all.mjs --only=unit",
+    "test:sql": "node run-all.mjs --only=sql",
+    "test:integration": "node run-all.mjs --only=integration",
+    "test:demo": "node run-all.mjs --only=demo",
+    "test:e2e": "node run-all.mjs --only=e2e",
+    "test:real": "node run-all.mjs --only=real",
+    "test:security": "node run-all.mjs --only=unit",
+    "fetch-test-model": "bash scripts/fetch-test-model.sh",
+    "test:dev": "node run-all.mjs --only=demo,e2e",
+    "test:billing": "node run-all.mjs --only=sql,integration"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "embedded-postgres": "^17.12.0-beta.19",
+    "pg": "^8.23.1",
+    "puppeteer-core": "^25.19.0"
+  },
+  "private": true,
+  "type": "module"
+}
