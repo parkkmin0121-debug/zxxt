@@ -10,6 +10,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // 3D 입어보기: public/try 의 정적 웹앱을 /try 주소로 연다
+  async rewrites() {
+    return [{ source: "/try", destination: "/try/index.html" }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
